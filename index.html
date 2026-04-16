@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dagoli — Spar mere på din forsikring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --c1:#2244CC; --c2:#3399EE; --c3:#22BBEE; --c4:#22CCCC; --c5:#33CCAA; --c6:#44EE55; --c7:#55DD66;
+      --text:#222233; --muted:#6B7090; --bg:#F7F8FC; --bg2:#ffffff; --border:#E2E6F0;
+      --shadow:0 2px 20px rgba(34,68,204,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0.9rem 3rem;
+      background:rgba(247,248,252,0.92); backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-logo { display:flex; align-items:center; gap:0.55rem; text-decoration:none; }
+    .nav-logo svg { width:36px; height:36px; }
+    .nav-wordmark { font-size:1.4rem; font-weight:900; color:var(--text); letter-spacing:-0.5px; }
+    nav ul { list-style:none; display:flex; gap:2.5rem; }
+    nav ul a { color:var(--muted); font-size:0.9rem; font-weight:700; text-decoration:none; transition:color .2s; }
+    nav ul a:hover { color:var(--c1); }
+    .nav-cta {
+      background:var(--c1); color:#fff; border:none; border-radius:100px;
+      padding:0.6rem 1.4rem; font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:800;
+      cursor:pointer; transition:all .2s; text-decoration:none;
+    }
+    .nav-cta:hover { background:var(--c2); transform:translateY(-1px); box-shadow:0 4px 16px rgba(34,68,204,.2); }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      text-align:center; padding:8rem 2rem 5rem;
+      position:relative; overflow:hidden;
+    }
+    .blob { position:absolute; border-radius:50%; filter:blur(80px); opacity:0.11; pointer-events:none; }
+    .blob-1 { width:500px; height:500px; background:var(--c2); top:-80px; right:-80px; }
+    .blob-2 { width:380px; height:380px; background:var(--c4); bottom:-60px; left:-60px; }
+    .blob-3 { width:240px; height:240px; background:var(--c6); top:45%; left:62%; }
+
+    .hero-logo { margin-bottom:1.5rem; animation:fadeUp .7s ease both; }
+    .hero-logo svg { width:110px; height:110px; }
+    .hero-wordmark {
+      display:block; font-size:3.6rem; font-weight:900;
+      color:var(--text); letter-spacing:-2px; line-height:1; margin-top:0.3rem;
+    }
+
+    .badge {
+      display:inline-flex; align-items:center; gap:0.45rem;
+      background:rgba(34,68,204,0.07); border:1px solid rgba(34,68,204,0.14);
+      border-radius:100px; padding:0.38rem 1rem;
+      font-size:0.8rem; font-weight:800; color:var(--c1);
+      margin-bottom:1.4rem; letter-spacing:0.02em;
+      animation:fadeUp .6s .05s ease both;
+    }
+    .badge-dot { width:7px; height:7px; border-radius:50%; background:var(--c5); animation:blink 2s infinite; }
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+    h1 {
+      font-size:clamp(2.4rem,5.5vw,4.2rem); font-weight:900;
+      line-height:1.08; letter-spacing:-1.5px; max-width:16ch;
+      margin-bottom:1.2rem; animation:fadeUp .6s .1s ease both;
+    }
+    .grad { background:linear-gradient(90deg,var(--c1),var(--c3),var(--c5)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero-sub {
+      font-size:1.08rem; font-weight:500; color:var(--muted);
+      max-width:48ch; line-height:1.72; margin-bottom:2.4rem;
+      animation:fadeUp .6s .15s ease both;
+    }
+    .hero-actions {
+      display:flex; gap:1rem; align-items:center; flex-wrap:wrap; justify-content:center;
+      animation:fadeUp .6s .2s ease both;
+    }
+    .btn-primary {
+      background:linear-gradient(135deg,var(--c1),var(--c2)); color:#fff;
+      border:none; border-radius:100px; padding:0.95rem 2.2rem;
+      font-family:'Nunito',sans-serif; font-size:1rem; font-weight:800;
+      cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block;
+      box-shadow:0 4px 20px rgba(34,68,204,.22);
+    }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(34,68,204,.30); }
+    .btn-ghost {
+      background:var(--bg2); color:var(--muted);
+      border:1.5px solid var(--border); border-radius:100px; padding:0.95rem 2.2rem;
+      font-family:'Nunito',sans-serif; font-size:1rem; font-weight:700;
+      cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block;
+    }
+    .btn-ghost:hover { border-color:var(--c2); color:var(--c1); }
+
+    .hero-stats {
+      display:flex; gap:3.5rem; margin-top:4rem; padding-top:2.5rem;
+      border-top:1px solid var(--border); animation:fadeUp .6s .28s ease both;
+    }
+    .stat { text-align:center; }
+    .stat-num {
+      font-size:1.85rem; font-weight:900; letter-spacing:-1px;
+      background:linear-gradient(135deg,var(--c1),var(--c4));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .stat-label { font-size:0.78rem; font-weight:700; color:var(--muted); margin-top:.15rem; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+
+    /* SECTIONS */
+    .section-wrap { padding:6rem 2rem; max-width:1120px; margin:0 auto; }
+    .section-tag {
+      display:inline-block; font-size:0.74rem; font-weight:900;
+      letter-spacing:.12em; text-transform:uppercase; color:var(--c1); margin-bottom:.7rem;
+    }
+    .section-title { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:900; letter-spacing:-1px; line-height:1.1; margin-bottom:.85rem; }
+    .section-sub { color:var(--muted); font-size:1rem; font-weight:500; max-width:50ch; line-height:1.7; margin-bottom:3.5rem; }
+
+    /* STEPS */
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .step {
+      background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:2.25rem;
+      transition:box-shadow .2s,transform .2s;
+    }
+    .step:hover { box-shadow:var(--shadow); transform:translateY(-3px); }
+    .step-icon {
+      width:50px; height:50px; border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.35rem; margin-bottom:1.2rem;
+    }
+    .si1 { background:rgba(34,68,204,.09); }
+    .si2 { background:rgba(34,204,204,.09); }
+    .si3 { background:rgba(68,238,85,.10); }
+    .step-num { font-size:.7rem; font-weight:900; letter-spacing:.1em; color:var(--muted); margin-bottom:.7rem; text-transform:uppercase; }
+    .step h3 { font-size:1.05rem; font-weight:900; margin-bottom:.45rem; }
+    .step p { font-size:.875rem; color:var(--muted); line-height:1.65; font-weight:500; }
+
+    /* FEATURES */
+    .features-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+    .feat {
+      background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:2rem;
+      transition:box-shadow .2s,transform .2s;
+    }
+    .feat:hover { box-shadow:var(--shadow); transform:translateY(-2px); }
+    .feat.wide {
+      background:linear-gradient(135deg,#EEF2FF 0%,#E4F8F8 100%);
+      border-color:rgba(34,68,204,.15); grid-column:span 2;
+      display:flex; gap:2.5rem; align-items:flex-start;
+    }
+    .feat.wide .feat-body { flex:1; }
+    .feat-icon {
+      width:44px; height:44px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center; font-size:1.2rem; margin-bottom:.95rem;
+    }
+    .fi1{background:rgba(34,68,204,.09);} .fi2{background:rgba(34,204,204,.09);}
+    .fi3{background:rgba(51,204,170,.09);} .fi4{background:rgba(68,238,85,.09);} .fi5{background:rgba(57,153,238,.09);}
+    .feat h3 { font-size:1rem; font-weight:900; margin-bottom:.45rem; }
+    .feat p { font-size:.875rem; color:var(--muted); line-height:1.65; font-weight:500; }
+    .color-bar { height:5px; border-radius:100px; margin-top:1.25rem; background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6)); }
+    .savings-box {
+      background:#fff; border:1px solid var(--border); border-radius:16px;
+      padding:1.5rem; flex-shrink:0; min-width:200px; align-self:center;
+    }
+    .sav-label { font-size:.73rem; font-weight:800; color:var(--muted); margin-bottom:.4rem; letter-spacing:.05em; text-transform:uppercase; }
+    .sav-num {
+      font-size:2.1rem; font-weight:900; letter-spacing:-1px;
+      background:linear-gradient(135deg,var(--c1),var(--c4));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    }
+    .sav-sub { font-size:.77rem; color:var(--muted); font-weight:500; margin-top:.25rem; }
+
+    /* TESTIMONIALS */
+    .tcards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+    .tc { background:var(--bg2); border:1px solid var(--border); border-radius:20px; padding:1.75rem; transition:box-shadow .2s; }
+    .tc:hover { box-shadow:var(--shadow); }
+    .stars { display:flex; gap:3px; margin-bottom:.95rem; }
+    .star { width:14px; height:14px; }
+    .tc-text { font-size:.93rem; font-weight:500; line-height:1.65; margin-bottom:1.2rem; font-style:italic; }
+    .tc-author { display:flex; align-items:center; gap:.7rem; }
+    .av { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.82rem; font-weight:900; color:#fff; flex-shrink:0; }
+    .av1{background:linear-gradient(135deg,var(--c1),var(--c2));}
+    .av2{background:linear-gradient(135deg,var(--c3),var(--c4));}
+    .av3{background:linear-gradient(135deg,var(--c5),var(--c6));}
+    .aname { font-size:.875rem; font-weight:800; }
+    .adetail { font-size:.77rem; color:var(--muted); font-weight:500; }
+
+    /* CTA */
+    .cta-wrap { padding:4rem 2rem 6rem; }
+    .cta-inner {
+      max-width:680px; margin:0 auto;
+      background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 55%,var(--c4) 100%);
+      border-radius:28px; padding:4rem 3rem; text-align:center; position:relative; overflow:hidden;
+    }
+    .cta-inner::before {
+      content:''; position:absolute; top:-60px; right:-60px;
+      width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,.07);
+    }
+    .cta-inner::after {
+      content:''; position:absolute; bottom:-80px; left:-40px;
+      width:300px; height:300px; border-radius:50%; background:rgba(255,255,255,.04);
+    }
+    .cta-inner h2 { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:900; letter-spacing:-1px; color:#fff; margin-bottom:.9rem; position:relative; z-index:1; }
+    .cta-inner p { color:rgba(255,255,255,.8); font-size:1rem; font-weight:500; line-height:1.65; margin-bottom:2rem; position:relative; z-index:1; }
+    .email-form { display:flex; gap:.75rem; max-width:440px; margin:0 auto; position:relative; z-index:1; }
+    .email-form input {
+      flex:1; background:rgba(255,255,255,.95); border:none; border-radius:100px;
+      padding:.9rem 1.3rem; color:var(--text); font-size:.95rem; font-weight:600;
+      font-family:'Nunito',sans-serif; outline:none;
+    }
+    .email-form input::placeholder { color:#aaa; }
+    .email-form button {
+      background:var(--text); color:#fff; border:none; border-radius:100px;
+      padding:.9rem 1.5rem; font-family:'Nunito',sans-serif; font-size:.95rem; font-weight:800;
+      cursor:pointer; white-space:nowrap; transition:background .2s; position:relative; z-index:1;
+    }
+    .email-form button:hover { background:#111; }
+    .form-note { font-size:.77rem; color:rgba(255,255,255,.6); margin-top:.85rem; font-weight:600; position:relative; z-index:1; }
+
+    /* FOOTER */
+    footer {
+      border-top:1px solid var(--border); padding:1.75rem 3rem;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+      background:var(--bg2);
+    }
+    .footer-logo { display:flex; align-items:center; gap:.5rem; text-decoration:none; }
+    .footer-logo svg { width:26px; height:26px; }
+    .footer-wm { font-size:1.05rem; font-weight:900; color:var(--text); letter-spacing:-.5px; }
+    .flinks { display:flex; gap:1.75rem; }
+    .flinks a { font-size:.82rem; font-weight:700; color:var(--muted); text-decoration:none; transition:color .2s; }
+    .flinks a:hover { color:var(--c1); }
+    .fcopy { font-size:.77rem; color:var(--muted); font-weight:500; }
+
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;} nav ul{display:none;}
+      .steps{grid-template-columns:1fr;} .features-grid{grid-template-columns:1fr;}
+      .feat.wide{flex-direction:column;} .tcards{grid-template-columns:1fr;}
+      .hero-stats{gap:1.5rem;flex-wrap:wrap;justify-content:center;}
+      .email-form{flex-direction:column;} footer{flex-direction:column;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg"><g id="nd">
+      <circle cx="140" cy="30"  r="7"  fill="#2244CC"/>
+      <circle cx="223" cy="65"  r="22" fill="#3399EE"/>
+      <circle cx="248" cy="158" r="15" fill="#22BBEE"/>
+      <circle cx="188" cy="234" r="26" fill="#22CCCC"/>
+      <circle cx="80"  cy="230" r="17" fill="#33CCAA"/>
+      <circle cx="30"  cy="148" r="11" fill="#55DD66"/>
+      <circle cx="68"  cy="58"  r="14" fill="#44EE55"/>
+    </g></svg>
+    <span class="nav-wordmark">dagoli</span>
+  </a>
+  <ul>
+    <li><a href="#how">Sådan virker det</a></li>
+    <li><a href="#fordele">Fordele</a></li>
+    <li><a href="#anmeldelser">Anmeldelser</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Kom i gang gratis</a>
+</nav>
+
+<div class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-logo">
+    <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg"><g id="hd">
+      <circle cx="140" cy="30"  r="7"  fill="#2244CC"/>
+      <circle cx="223" cy="65"  r="22" fill="#3399EE"/>
+      <circle cx="248" cy="158" r="15" fill="#22BBEE"/>
+      <circle cx="188" cy="234" r="26" fill="#22CCCC"/>
+      <circle cx="80"  cy="230" r="17" fill="#33CCAA"/>
+      <circle cx="30"  cy="148" r="11" fill="#55DD66"/>
+      <circle cx="68"  cy="58"  r="14" fill="#44EE55"/>
+    </g></svg>
+    <span class="hero-wordmark">dagoli</span>
+  </div>
+
+  <div class="badge"><span class="badge-dot"></span>Nu live i Danmark</div>
+  <h1>Betal <span class="grad">mindre</span> for den samme forsikring</h1>
+  <p class="hero-sub">Dagoli sammenligner tilbud fra alle store forsikringsselskaber og finder den bedste aftale til dig. Helt gratis, helt nemt.</p>
+
+  <div class="hero-actions">
+    <a href="#cta" class="btn-primary">Beregn din besparelse →</a>
+    <a href="#how" class="btn-ghost">Se hvordan det virker</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3.200+</div><div class="stat-label">Danskere har sparet</div></div>
+    <div class="stat"><div class="stat-num">2.340 kr.</div><div class="stat-label">Gns. årsbesparelse</div></div>
+    <div class="stat"><div class="stat-num">5 min</div><div class="stat-label">Til at skifte udbyder</div></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="section-wrap">
+    <div class="section-tag">Processen</div>
+    <h2 class="section-title">Tre trin til lavere forsikring</h2>
+    <p class="section-sub">Vi klarer det tunge arbejde. Du sidder tilbage med et bedre tilbud.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon si1">📋</div>
+        <div class="step-num">Trin 01</div>
+        <h3>Fortæl os om dig</h3>
+        <p>Udfyld en kort formular om dine nuværende forsikringer. Det tager under 3 minutter.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon si2">🔍</div>
+        <div class="step-num">Trin 02</div>
+        <h3>Vi sammenligner markedet</h3>
+        <p>Dagoli gennemgår tilbud fra alle større forsikringsselskaber i Danmark og finder det bedste match.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon si3">✓</div>
+        <div class="step-num">Trin 03</div>
+        <h3>Skift med ét klik</h3>
+        <p>Acceptér tilbuddet og vi håndterer hele skiftet — inklusiv opsigelse af din gamle aftale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fordele">
+  <div class="section-wrap">
+    <div class="section-tag">Fordele</div>
+    <h2 class="section-title">Bygget til danskerne</h2>
+    <p class="section-sub">Transparent, hurtig og helt gratis for brugeren.</p>
+    <div class="features-grid">
+      <div class="feat wide">
+        <div class="feat-body">
+          <div class="feat-icon fi1">💰</div>
+          <h3>Altid gratis for dig</h3>
+          <p>Dagoli tjener penge ved at forhandle bedre aftaler med forsikringsselskaberne — aldrig ved at sælge dine data. Du betaler 0 kr. for at bruge platformen.</p>
+          <div class="color-bar"></div>
+        </div>
+        <div class="savings-box">
+          <div class="sav-label">Gns. besparelse pr. bruger</div>
+          <div class="sav-num">2.340 kr.</div>
+          <div class="sav-sub">om året · baseret på 1.000+ brugere</div>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon fi2">🛡️</div>
+        <h3>Samme dækning — lavere pris</h3>
+        <p>Vi sammenligner kun forsikringer med tilsvarende eller bedre dækning. Du opgiver aldrig beskyttelse for at spare.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon fi3">🔔</div>
+        <h3>Automatiske påmindelser</h3>
+        <p>Vi holder øje med dit næste fornyelsestidspunkt og giver dig besked i god tid.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon fi4">🏠</div>
+        <h3>Alle forsikringstyper</h3>
+        <p>Indboforsikring, bilforsikring, ulykkesforsikring, rejseforsikring — ét dashboard til det hele.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon fi5">🔒</div>
+        <h3>Dine data er dine</h3>
+        <p>GDPR-compliant og vi sælger aldrig dine oplysninger videre. Slet din konto og alle data til enhver tid.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="anmeldelser">
+  <div class="section-wrap">
+    <div class="section-tag">Anmeldelser</div>
+    <h2 class="section-title">Danskere sparer med Dagoli</h2>
+    <p class="section-sub">Rigtige oplevelser fra rigtige brugere.</p>
+    <div class="tcards">
+      <div class="tc">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#3399EE"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#3399EE"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#3399EE"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#3399EE"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#3399EE"/></svg>
+        </div>
+        <p class="tc-text">"Dagoli fandt en bilforsikring der var 1.800 kr. billigere om året end min gamle. Og med bedre dækning!"</p>
+        <div class="tc-author"><div class="av av1">MK</div><div><div class="aname">Morten K.</div><div class="adetail">Aarhus · Bilforsikring</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#22CCCC"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#22CCCC"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#22CCCC"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#22CCCC"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#22CCCC"/></svg>
+        </div>
+        <p class="tc-text">"Udfyldte formularen om aftenen — næste morgen sparede vi næsten 3.000 kr. om året på indboforsikringen."</p>
+        <div class="tc-author"><div class="av av2">SL</div><div><div class="aname">Sara L.</div><div class="adetail">København · Indboforsikring</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="stars">
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#44EE55"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#44EE55"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#44EE55"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#44EE55"/></svg>
+          <svg class="star" viewBox="0 0 14 14"><polygon points="7,1 8.8,5.3 13.5,5.7 10,8.7 11.1,13.3 7,10.8 2.9,13.3 4,8.7 0.5,5.7 5.2,5.3" fill="#44EE55"/></svg>
+        </div>
+        <p class="tc-text">"De klarer hele opsigelsen selv. Jeg behøvede slet ikke at ringe til det gamle selskab."</p>
+        <div class="tc-author"><div class="av av3">PH</div><div><div class="aname">Peter H.</div><div class="adetail">Odense · Familieforsikring</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-wrap" id="cta">
+  <div class="cta-inner">
+    <h2>Klar til at spare?</h2>
+    <p>Tilmeld dig og se dit personlige sparepotentiale. Helt gratis, helt uforpligtende.</p>
+    <div class="email-form">
+      <input type="email" placeholder="din@email.dk" />
+      <button type="button">Beregn →</button>
+    </div>
+    <p class="form-note">Ingen kreditkort · Ingen binding · Altid gratis</p>
+  </div>
+</div>
+
+<footer>
+  <a href="#" class="footer-logo">
+    <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="140" cy="30"  r="7"  fill="#2244CC"/>
+      <circle cx="223" cy="65"  r="22" fill="#3399EE"/>
+      <circle cx="248" cy="158" r="15" fill="#22BBEE"/>
+      <circle cx="188" cy="234" r="26" fill="#22CCCC"/>
+      <circle cx="80"  cy="230" r="17" fill="#33CCAA"/>
+      <circle cx="30"  cy="148" r="11" fill="#55DD66"/>
+      <circle cx="68"  cy="58"  r="14" fill="#44EE55"/>
+    </svg>
+    <span class="footer-wm">dagoli</span>
+  </a>
+  <div class="flinks">
+    <a href="mailto:hej@dagoli.dk">hej@dagoli.dk</a>
+    <a href="#">Privatlivspolitik</a>
+    <a href="#">Vilkår</a>
+  </div>
+  <div class="fcopy">© 2025 Dagoli ApS</div>
+</footer>
+
+<script>
+  function spinWheel(id) {
+    const g = document.getElementById(id);
+    if (!g) return;
+    let angle = 0, time = 0;
+    (function frame() {
+      time += 0.012;
+      const wave = Math.sin(time)*0.5 + Math.sin(time*2.3)*0.25 + Math.sin(time*0.4)*0.3;
+      let spd = 0.35 + wave*0.6;
+      if (Math.sin(time*0.17) > 0.92) spd *= 2.8;
+      angle += spd;
+      const p = 1 + Math.sin(time*3)*0.025;
+      g.setAttribute('transform',`rotate(${angle},140,140) scale(${p},${p}) translate(${140*(1-p)},${140*(1-p)})`);
+      requestAnimationFrame(frame);
+    })();
+  }
+  spinWheel('nd');
+  spinWheel('hd');
+</script>
+</body>
+</html>
